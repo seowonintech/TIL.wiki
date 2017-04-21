@@ -2,4 +2,4 @@
 
 **React**  
 - [[Loop in JSX]]
-- [[React Handling Events]]
+- [[React Handling Events Bind]]
