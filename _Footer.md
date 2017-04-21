@@ -1,1 +1,1 @@
-[[Home]] *|* Copyright &copy; 2017 - Kang & Hyeon
+[[Home]] *|* [Project](https://github.com/seowonintech/react-native-chat/projects/1) *|* Copyright &copy; 2017 - Kang & Hyeon

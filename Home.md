@@ -28,13 +28,11 @@ Hyeon과 Kang이 React Native Study를 위한 목적으로 만든 Github Project
 ### Heyon's 진행상황
 - <del>Redux TodoList 완성 (Tag v1.0)</del>
 - <del>Firebase를 이용한 Todolist Modify남음.</del>
+- <del>Firebase Modify까지 완료하고 Tag</del>
 
 ### Heyon's 목표
-- **[Todo List]**
-  - Firebase Modify까지 완료하고 Tag
-  - 디자인패턴 공부해서 리팩토링.(OOP)
-    - Middleware(Immutable.js)
 - **[WebSocket] Socket.io**
+  - Client Socket OOP 클래스 설계
   - 오늘 저녁 뭐먹지
     - 남들 뭐먹는지 해시태그로 체크
     - (Kang아이디어) 키워드(태그)를 넣어서 리스트 뿌리고, 좋아하는 음식 클릭해서 데이터 저장
