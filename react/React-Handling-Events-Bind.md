@@ -1,3 +1,15 @@
+<!-- TOC -->
+
+- [Handling Events](#handling-events)
+    - [JSX에서는 함수가 문자열이 아닌 이벤트 핸들러로 전달된다.](#jsx에서는-함수가-문자열이-아닌-이벤트-핸들러로-전달된다)
+    - [default action을 막기 위해서 `return false` 사용 할 수 없다](#default-action을-막기-위해서-return-false-사용-할-수-없다)
+    - [**ES6 class로 컴포넌트를 정의할 때 이벤트 핸들러 패턴**](#es6-class로-컴포넌트를-정의할-때-이벤트-핸들러-패턴)
+        - [Binding in the constructor Syntax](#binding-in-the-constructor-syntax)
+        - [Default Syntax in Create React App](#default-syntax-in-create-react-app)
+        - [Arrow function in the callback](#arrow-function-in-the-callback)
+    - [결론](#결론)
+
+<!-- /TOC -->
 # Handling Events
 
 [Facebook Handling Events]
