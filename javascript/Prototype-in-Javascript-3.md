@@ -1,33 +1,35 @@
 # Prototype 요약
-- prototype에는 두가지 종류가 있다.
-  - prototype link와 prototype property.
-    - prototype link 특징
-      - prototype link는 자신과 자신의 부모 Object의 연결링크로써 부모 Object의 property들을 가르키고 있다.
-        - 사용자가 어떤 instance 의 property를 호출하였을 때 그 property가 없으면 prototype link의 property (부모Object의 property)들을 살핀다.
-      - prototype link는 내부에서만 관리되고 실제 code에서 사용자가 직접 사용하지는 않는다. (못한다!)
-      - prototype link는 constructor property를 사용하여 어느 Object에 연결이 되어있는지 살펴볼 수 있다.
-    - prototype property 특징
-      - function Object의 instance를 만들었을 때만 가지고 있다.
-        - function Object에만 prototype.constructor가 존재함.
-      - 단순 object(ex: {})를 new를 사용하여 생성하면 prototype property가 없음
-      - Function Object의 경우 new로 instance 를 생성하면 prototype property가 상속되어 내려감
-        - new로 instance 를 생성하려면 prototype에 constructor (prototype.construtor)가 있어야함.
-        - 한마디로 함수 Object만 가능하다는 이야기임.
-      
+
+* prototype 에는 두가지 종류가 있다.
+  * prototype link 와 prototype property.
+    * prototype link 특징
+      * prototype link 는 자신과 자신의 부모 Object 의 연결링크로써 부모 Object 의 property 들을 가르키고 있다.
+        * 사용자가 어떤 instance 의 property 를 호출하였을 때 그 property 가 없으면 prototype link 의 property (부모 Object 의 property)들을 살핀다.
+      * prototype link 는 내부에서만 관리되고 실제 code 에서 사용자가 직접 사용하지는 않는다. (못한다!)
+      * prototype link 는 constructor property 를 사용하여 어느 Object 에 연결이 되어있는지 살펴볼 수 있다.
+    * prototype property 특징
+
+      * function Object 의 instance 를 만들었을 때만 가지고 있다.
+        * function Object 에만 prototype.constructor 가 존재함.
+      * 단순 object(ex: {})를 new 를 사용하여 생성하면 prototype property 가 없음
+      * Function Object 의 경우 new 로 instance 를 생성하면 prototype property 가 상속되어 내려감
+        * new 로 instance 를 생성하려면 prototype 에 constructor (prototype.construtor)가 있어야함.
+        * 한마디로 함수 Object 만 가능하다는 이야기임.
 
 ```javascript
-const { List, Set } = require('immutable')
+const { List, Set } = require("immutable");
 
 function MyConstructor() {}
 
 var myobject = new MyConstructor();
 MyConstructor.prototype = {};
 
-
-console.log([ myobject instanceof MyConstructor,
+console.log([
+  myobject instanceof MyConstructor,
   myobject.constructor == MyConstructor,
   myobject.constructor == Object,
-  myobject instanceof Object ]); // [ false, true, false, true ]
+  myobject instanceof Object
+]); // [ false, true, false, true ]
 const emptyList = new List();
 console.log(emptyList.constructor); // { [Function: List] of: [Function], isList: [Function: isList] }
 console.log(emptyList.prototype); // undefined
@@ -61,7 +63,7 @@ class AAA {
     this.value = 10;
   }
 
-  print(rValue){
+  print(rValue) {
     console.log(this.value + rValue);
   }
 }
@@ -72,9 +74,9 @@ console.log(a.prototype); // undefined
 a.print(); // 10
 
 //////////////////////////////////////////////////////
-const { Record } = require('immutable')
-const ABRecord = Record({ a: 1, b: 2 })
-const myRecord = new ABRecord({ b: 3 })
+const { Record } = require("immutable");
+const ABRecord = Record({ a: 1, b: 2 });
+const myRecord = new ABRecord({ b: 3 });
 
 console.log(ABRecord.constructor); // [Function: Function]
 console.log(ABRecord.prototype);

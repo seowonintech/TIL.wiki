@@ -1,14 +1,15 @@
-# What does 'new' keyword do in javascript??
+# What does 'new' keyword do in javascript
+
 It does 5 things:
 
-- It creates a new object. The type of this object, is `simply object`.
-- It sets this new object's internal, inaccessible, `prototype` (i.e. `__proto__`) property to be the constructor function's external, accessible, prototype object (every `function object` automatically has a prototype property).
-- It makes this variable point to the newly created object.
-- It executes `the constructor function`, using the newly created object whenever this is mentioned.
-- It returns the newly created object, unless the constructor function returns a non-null object reference. In this case, that object reference is returned instead.
-Note: constructor function refers the function after the new keyword, as in
+* It creates a new object. The type of this object, is `simply object`.
+* It sets this new object's internal, inaccessible, `prototype` (i.e. `__proto__`) property to be the constructor function's external, accessible, prototype object (every `function object` automatically has a prototype property).
+* It makes this variable point to the newly created object.
+* It executes `the constructor function`, using the newly created object whenever this is mentioned.
+* It returns the newly created object, unless the constructor function returns a non-null object reference. In this case, that object reference is returned instead.
+  Note: constructor function refers the function after the new keyword, as in
 
->new ConstructorFunction(arg1, arg2)
+> new ConstructorFunction(arg1, arg2)
 
 Once this is done, if an undefined property of the new object is requested, the script will check the **object's [[prototype]] object for the property instead.** `This is how you can get something similar to traditional class inheritance in JavaScript.`
 
@@ -17,14 +18,17 @@ The most difficult part about this is point number 2. Every object (including fu
 Functions, in addition to the hidden [[prototype]] property, also have a property called prototype, and it is this that you can access, and modify, to provide inherited properties and methods for the objects you make.
 
 Here is an example:
+
 ```javascript
-ObjMaker = function() {this.a = 'first';};
-// ObjMaker is just a function, there's nothing special about it that makes 
+ObjMaker = function() {
+  this.a = "first";
+};
+// ObjMaker is just a function, there's nothing special about it that makes
 // it a constructor.
 
-ObjMaker.prototype.b = 'second';
-// like all functions, ObjMaker has an accessible prototype property that 
-// we can alter. I just added a property called 'b' to it. Like 
+ObjMaker.prototype.b = "second";
+// like all functions, ObjMaker has an accessible prototype property that
+// we can alter. I just added a property called 'b' to it. Like
 // all objects, ObjMaker also has an inaccessible [[prototype]] property
 // that we can't do anything with
 
@@ -41,23 +45,25 @@ obj1 = new ObjMaker();
 obj1.a;
 // returns 'first'
 obj1.b;
-// obj1 doesn't have a property called 'b', so JavaScript checks 
+// obj1 doesn't have a property called 'b', so JavaScript checks
 // its [[prototype]]. Its [[prototype]] is the same as ObjMaker.prototype
 // ObjMaker.prototype has a property called 'b' with value 'second'
 // returns 'second'
 ```
+
 It's like class inheritance because now, any objects you make using new ObjMaker() will also appear to have inherited the 'b' property.
 
 If you want something like a subclass, then you do this:
+
 ```javascript
-SubObjMaker = function () {};
+SubObjMaker = function() {};
 SubObjMaker.prototype = new ObjMaker(); // note: this pattern is deprecated!
 // Because we used 'new', the [[prototype]] property of SubObjMaker.prototype
 // is now set to the object value of ObjMaker.prototype.
 // The modern way to do this is with Object.create(), which was added in ECMAScript 5:
 // SubObjMaker.prototype = Object.create(ObjMaker.prototype);
 
-SubObjMaker.prototype.c = 'third';  
+SubObjMaker.prototype.c = "third";
 obj2 = new SubObjMaker();
 // [[prototype]] property of obj2 is now set to SubObjMaker.prototype
 // Remember that the [[prototype]] property of SubObjMaker.prototype
@@ -71,8 +77,10 @@ obj2.b;
 // returns 'second', from ObjMaker.prototype
 
 obj2.a;
-// returns 'first', from SubObjMaker.prototype, because SubObjMaker.prototype 
+// returns 'first', from SubObjMaker.prototype, because SubObjMaker.prototype
 // was created with the ObjMaker function, which assigned a for us
 ```
+
 [참고링크.1](http://stackoverflow.com/questions/1646698/what-is-the-new-keyword-in-javascript)
+
 [참고링크.2](https://zeekat.nl/articles/constructors-considered-mildly-confusing.html)
